@@ -84,6 +84,21 @@ test("stress: maximum 10x10 board remains responsive through repeated layout cha
     expect(pageErrors, "Unexpected uncaught browser errors during maximum-grid stress test").toEqual([]);
 });
 
+test("cropping a high-resolution image preserves source pixel dimensions", async ({ page }) => {
+    await waitForApp(page);
+    const largePng = await makeLargePng(page, 2048);
+    await importImageIntoFirstTile(page, largePng, 2048);
+
+    const savedDimensions = await page.locator("#board .image[data-index=\"0\"] img").evaluate(
+        image => ({ width: image.naturalWidth, height: image.naturalHeight })
+    );
+
+    // The editor is phone-sized in this test, but the saved crop should not
+    // be limited to the crop box's CSS/display dimensions.
+    expect(savedDimensions.width).toBeGreaterThan(1000);
+    expect(savedDimensions.height).toBeGreaterThan(1000);
+});
+
 test("stress: high-resolution image survives editing, repeated changes, and reload", async ({ page }) => {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
