@@ -22,3 +22,18 @@ test("export quality preference is remembered after reload", async ({ page }) =>
 
     await expect(page.locator("#exportQualitySelect")).toHaveValue("compact");
 });
+
+
+test("mobile download menu keeps export quality collapsed until requested", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    await page.locator("#downloadButton").click();
+    await expect(page.locator("#downloadMenu")).toBeVisible();
+    await expect(page.locator("#exportQualityPanel")).toBeHidden();
+
+    await page.locator("#exportQualityToggle").click();
+    await expect(page.locator("#exportQualityPanel")).toBeVisible();
+    await page.locator("#exportQualitySelect").selectOption("balanced");
+    await expect(page.locator("#exportQualitySelect")).toHaveValue("balanced");
+});
