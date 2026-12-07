@@ -65,6 +65,14 @@
                 </button>
 
                 <button
+                    id="aboutButton"
+                    type="button"
+                    class="library-button"
+                >
+                    About
+                </button>
+
+                <button
                     id="themeToggleButton"
                     type="button"
                     class="theme-toggle-button"
@@ -479,6 +487,18 @@
                 id="downloadMenu"
                 class="download-menu"
             >
+
+                <div class="download-quality-control">
+                    <label for="exportQualitySelect">Export quality</label>
+                    <select id="exportQualitySelect">
+                        <option value="high">High quality</option>
+                        <option value="balanced">Balanced</option>
+                        <option value="compact">Smaller file</option>
+                    </select>
+                    <p>Smaller settings reduce image dimensions and JPEG/WebP quality.</p>
+                </div>
+
+                <div class="download-menu-divider" aria-hidden="true"></div>
 
                 <button
                     id="downloadPngButton"
@@ -1495,6 +1515,33 @@
                 <button id="screenshotReconstructionCreateButton" type="button" disabled>Create Grid</button>
             </div>
         </div>
+    </div>
+
+
+    <div id="aboutModal" class="about-modal" hidden>
+        <section class="about-window" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+            <header class="about-header">
+                <h2 id="aboutTitle">About Grid Generator</h2>
+                <button id="aboutCloseButton" type="button" aria-label="Close About">×</button>
+            </header>
+
+            <div class="about-content">
+                <div class="about-app-name">Grid Generator</div>
+                <p class="about-description">Create, customize, organize, and export image grids and collages directly in your browser.</p>
+
+                <dl class="about-details">
+                    <div><dt>Version</dt><dd id="aboutVersion">1.0.0</dd></div>
+                    <div><dt>Platform</dt><dd>Browser-based web app</dd></div>
+                    <div><dt>Saved data</dt><dd>Stored locally in this browser</dd></div>
+                </dl>
+
+                <a class="about-repository-link" href="https://github.com/DestroboyB/Grid-Generator" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+            </div>
+
+            <footer class="about-footer">
+                <button id="aboutDoneButton" type="button">Done</button>
+            </footer>
+        </section>
     </div>
 
     <!-- ========================================
