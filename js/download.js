@@ -9,6 +9,62 @@ import {
 
 const board =
     document.getElementById("board");
+const MAX_EXPORT_DIMENSION = 8192;
+const DESKTOP_MAX_EXPORT_PIXELS = 40_000_000;
+const MOBILE_MAX_EXPORT_PIXELS = 20_000_000;
+
+function getExportScale(boardWidth, boardHeight, boxes) {
+    let sourceScale = Infinity;
+
+    for (const box of boxes) {
+        const img = box.querySelector("img");
+
+        if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) {
+            continue;
+        }
+
+        const rect = box.getBoundingClientRect();
+        if (!rect.width || !rect.height) {
+            continue;
+        }
+
+        const imageRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = rect.width / rect.height;
+        const drawWidth = imageRatio > boxRatio
+            ? rect.height * imageRatio
+            : rect.width;
+        const drawHeight = imageRatio > boxRatio
+            ? rect.height
+            : rect.width / imageRatio;
+
+        sourceScale = Math.min(
+            sourceScale,
+            img.naturalWidth / drawWidth,
+            img.naturalHeight / drawHeight
+        );
+    }
+
+    // Keep the existing 2x baseline, but use more source detail when available.
+    const desiredScale = Math.max(2, Number.isFinite(sourceScale) ? sourceScale : 2);
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const pixelBudget = isMobile
+        ? MOBILE_MAX_EXPORT_PIXELS
+        : DESKTOP_MAX_EXPORT_PIXELS;
+    const pixelLimitedScale = Math.sqrt(
+        pixelBudget / (boardWidth * boardHeight)
+    );
+    const dimensionLimitedScale = Math.min(
+        MAX_EXPORT_DIMENSION / boardWidth,
+        MAX_EXPORT_DIMENSION / boardHeight
+    );
+
+    return Math.min(
+        desiredScale,
+        pixelLimitedScale,
+        dimensionLimitedScale
+    );
+}
+
 
 
 // ========================================
@@ -40,7 +96,11 @@ export async function downloadBoard(format) {
     // Export Resolution
     // ========================================
 
-    const scale = 2;
+    const scale = getExportScale(
+        boardRect.width,
+        boardRect.height,
+        boxes
+    );
 
 
     const canvas =
