@@ -618,7 +618,7 @@ export async function downloadBoard(format, quality = null) {
     const image =
         canvas.toDataURL(
             mimeType,
-            0.95
+            qualitySettings.encodingQuality
         );
 
 
