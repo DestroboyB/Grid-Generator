@@ -488,14 +488,22 @@
                 class="download-menu"
             >
 
-                <div class="download-quality-control">
-                    <label for="exportQualitySelect">Export quality</label>
+                <button
+                    id="exportQualityToggle"
+                    type="button"
+                    class="download-quality-toggle"
+                    aria-expanded="false"
+                    aria-controls="exportQualityPanel"
+                >Export quality <span aria-hidden="true">›</span></button>
+
+                <div id="exportQualityPanel" class="download-quality-panel" hidden>
+                    <label for="exportQualitySelect">Image resolution and file size</label>
                     <select id="exportQualitySelect">
                         <option value="high">High quality</option>
                         <option value="balanced">Balanced</option>
                         <option value="compact">Smaller file</option>
                     </select>
-                    <p>Smaller settings reduce image dimensions and JPEG/WebP quality.</p>
+                    <p>Lower settings reduce image dimensions and JPEG/WebP quality.</p>
                 </div>
 
                 <div class="download-menu-divider" aria-hidden="true"></div>
