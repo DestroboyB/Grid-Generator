@@ -13,7 +13,17 @@ const MAX_EXPORT_DIMENSION = 8192;
 const DESKTOP_MAX_EXPORT_PIXELS = 40_000_000;
 const MOBILE_MAX_EXPORT_PIXELS = 20_000_000;
 
-function getExportScale(boardWidth, boardHeight, boxes) {
+const EXPORT_QUALITY_SETTINGS = {
+    high: { scaleMultiplier: 1, minimumScale: 2, encodingQuality: 0.95 },
+    balanced: { scaleMultiplier: 0.75, minimumScale: 1.5, encodingQuality: 0.84 },
+    compact: { scaleMultiplier: 0.5, minimumScale: 1, encodingQuality: 0.7 }
+};
+
+export function getExportQualitySettings(quality = "high") {
+    return EXPORT_QUALITY_SETTINGS[quality] || EXPORT_QUALITY_SETTINGS.high;
+}
+
+function getExportScale(boardWidth, boardHeight, boxes, quality = "high") {
     let sourceScale = Infinity;
 
     for (const box of boxes) {
@@ -44,8 +54,16 @@ function getExportScale(boardWidth, boardHeight, boxes) {
         );
     }
 
-    // Keep the existing 2x baseline, but use more source detail when available.
-    const desiredScale = Math.max(2, Number.isFinite(sourceScale) ? sourceScale : 2);
+    // High preserves source detail; smaller presets trade resolution for file size.
+    const qualitySettings = getExportQualitySettings(quality);
+    const sourceBasedScale = Math.max(
+        2,
+        Number.isFinite(sourceScale) ? sourceScale : 2
+    );
+    const desiredScale = Math.max(
+        qualitySettings.minimumScale,
+        sourceBasedScale * qualitySettings.scaleMultiplier
+    );
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const pixelBudget = isMobile
         ? MOBILE_MAX_EXPORT_PIXELS
@@ -71,7 +89,17 @@ function getExportScale(boardWidth, boardHeight, boxes) {
 // Download Board
 // ========================================
 
-export async function downloadBoard(format) {
+export async function downloadBoard(format, quality = null) {
+
+    const selectedQuality = quality || (() => {
+        try {
+            return localStorage.getItem("gridGeneratorExportQuality") || "high";
+        } catch {
+            return "high";
+        }
+    })();
+
+    const qualitySettings = getExportQualitySettings(selectedQuality);
 
     const boxes =
         Array.from(
@@ -99,7 +127,8 @@ export async function downloadBoard(format) {
     const scale = getExportScale(
         boardRect.width,
         boardRect.height,
-        boxes
+        boxes,
+        selectedQuality
     );
 
 
