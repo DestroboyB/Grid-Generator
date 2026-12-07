@@ -309,3 +309,9 @@
     font-size: 12px;
     line-height: 1.45;
 }
+
+.about-changelog-changes li {
+    display: list-item;
+    padding: 0;
+    border: 0;
+}
