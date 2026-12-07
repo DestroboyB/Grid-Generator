@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("About dialog has a collapsible changelog grouped by release version", async ({ page }) => {
+test("About dialog has a collapsible changelog grouped by actual release version", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
@@ -26,12 +26,10 @@ test("About dialog has a collapsible changelog grouped by release version", asyn
     await expect(panel).toBeVisible();
 
     const versions = await page.locator("#aboutChangelog > li .about-changelog-version").allTextContents();
-    expect(versions).toEqual([
-        "1.3.1", "1.3", "1.2", "1.1.3", "1.1.2", "1.1.1",
-        "1.1", "1.0.1", "1.0.0", "0.9.1", "0.9.0", "0.8.3"
-    ]);
-    await expect(page.locator("#aboutChangelog > li")).toHaveCount(12);
+    expect(versions).toEqual(["1.3.1", "1.3.0", "1.2.0", "1.1.0"]);
+    await expect(page.locator("#aboutChangelog > li")).toHaveCount(4);
     await expect(page.locator("#aboutChangelog")).toContainText("Preserve original image resolution when saving crops.");
+    await expect(page.locator("#aboutChangelog")).toContainText("Add configurable outer padding around the entire grid.");
 
     await toggle.click();
     await expect(toggle).toHaveText("Show changelog");
