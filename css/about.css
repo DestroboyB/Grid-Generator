@@ -250,3 +250,62 @@
     font-size: 12px;
     line-height: 1.45;
 }
+
+
+/* Collapsible, release-grouped changelog */
+.about-changelog-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-page-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.about-changelog-toggle::after {
+    content: "＋";
+    color: var(--color-text-subtle);
+    font-size: 16px;
+}
+
+.about-changelog-toggle[aria-expanded="true"]::after {
+    content: "−";
+}
+
+.about-changelog-panel[hidden] {
+    display: none !important;
+}
+
+.about-changelog-panel h3 {
+    margin: 14px 0 8px;
+    font-size: 15px;
+}
+
+.about-changelog-release {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.about-changelog-changes {
+    display: grid;
+    gap: 5px;
+    margin: 1px 0 0;
+    padding-left: 16px;
+}
+
+.about-changelog-changes li {
+    font-size: 12px;
+    line-height: 1.45;
+}
