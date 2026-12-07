@@ -6,11 +6,11 @@ test("About dialog opens on a mobile-sized screen and closes with Escape", async
 
     await page.locator("#aboutButton").click();
     await expect(page.locator("#aboutModal")).toBeVisible();
-    await expect(page.locator("#aboutVersion")).toHaveText("1.2.0");
+    await expect(page.locator("#aboutVersion")).toHaveText("1.3.0");
     await expect(page.locator("#aboutModal")).toContainText("Browser-based web app");
     await expect(page.locator("#aboutModal")).toContainText("Stored locally in this browser");
     await expect(page.locator("#aboutChangelog li")).toHaveCount(10);
-    await expect(page.locator("#aboutChangelog")).toContainText("1.2.0");
+    await expect(page.locator("#aboutChangelog")).toContainText("1.3.0");
     await expect(page.locator("#aboutChangelog")).toContainText("1.1.0");
     await expect(page.locator("#aboutChangelog")).toContainText("Preserve original image resolution when saving crops.");
 
