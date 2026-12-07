@@ -645,6 +645,15 @@ downloadMenu.addEventListener(
         }
 
 
+        if (button.id === "exportQualityToggle") {
+            const qualityPanel = document.getElementById("exportQualityPanel");
+            const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+            qualityPanel.hidden = isExpanded;
+            button.setAttribute("aria-expanded", String(!isExpanded));
+            return;
+        }
+
         const format =
             button.dataset.format;
 
@@ -659,6 +668,11 @@ downloadMenu.addEventListener(
 
         downloadMenu.style.display =
             "none";
+
+        const qualityPanel = document.getElementById("exportQualityPanel");
+        const qualityToggle = document.getElementById("exportQualityToggle");
+        qualityPanel.hidden = true;
+        qualityToggle.setAttribute("aria-expanded", "false");
     }
 );
 
@@ -682,6 +696,11 @@ document.addEventListener(
 
             downloadMenu.style.display =
                 "none";
+
+            const qualityPanel = document.getElementById("exportQualityPanel");
+            const qualityToggle = document.getElementById("exportQualityToggle");
+            qualityPanel.hidden = true;
+            qualityToggle.setAttribute("aria-expanded", "false");
         }
     }
 );
