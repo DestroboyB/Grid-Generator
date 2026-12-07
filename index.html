@@ -1543,9 +1543,18 @@
                     <div><dt>Saved data</dt><dd>Stored locally in this browser</dd></div>
                 </dl>
 
-                <section class="about-changelog-section" aria-labelledby="aboutChangelogTitle">
-                    <h3 id="aboutChangelogTitle">What's New</h3>
-                    <ol id="aboutChangelog" class="about-changelog"></ol>
+                <section class="about-changelog-section" aria-label="What's New">
+                    <button
+                        id="aboutChangelogToggle"
+                        class="about-changelog-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="aboutChangelogPanel"
+                    >Show changelog</button>
+                    <div id="aboutChangelogPanel" class="about-changelog-panel" hidden>
+                        <h3 id="aboutChangelogTitle">What's New</h3>
+                        <ol id="aboutChangelog" class="about-changelog"></ol>
+                    </div>
                 </section>
 
                 <a class="about-repository-link" href="https://github.com/DestroboyB/Grid-Generator" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
