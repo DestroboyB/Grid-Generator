@@ -160,6 +160,59 @@ test("mobile export stays within the 20-megapixel and dimension limits", async (
     expect(result.width).toBeGreaterThan(4000);
 });
 
+test("smaller export presets reduce dimensions and lossy format quality", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const result = await page.evaluate(async () => {
+        const board = document.getElementById("board");
+        board.replaceChildren();
+        board.style.width = "240px";
+        board.style.height = "160px";
+        board.style.display = "block";
+
+        const box = document.createElement("div");
+        box.className = "image";
+        box.style.width = "240px";
+        box.style.height = "160px";
+
+        const source = document.createElement("canvas");
+        source.width = 1200;
+        source.height = 800;
+        const image = document.createElement("img");
+        image.src = source.toDataURL("image/png");
+        await image.decode();
+        box.append(image);
+        board.append(box);
+
+        const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+        const exports = [];
+        HTMLCanvasElement.prototype.toDataURL = function (mimeType, quality) {
+            exports.push({ mimeType, quality, width: this.width, height: this.height });
+            return `data:${mimeType};base64,dGVzdA==`;
+        };
+
+        try {
+            const { downloadBoard } = await import(
+                `/js/download.js?export-quality-test=${Date.now()}`
+            );
+            await downloadBoard("webp", "high");
+            await downloadBoard("webp", "balanced");
+            await downloadBoard("webp", "compact");
+        } finally {
+            HTMLCanvasElement.prototype.toDataURL = originalToDataURL;
+        }
+
+        return exports;
+    });
+
+    expect(result).toHaveLength(3);
+    expect(result[0].width).toBe(1200);
+    expect(result[1].width).toBeLessThan(result[0].width);
+    expect(result[2].width).toBeLessThan(result[1].width);
+    expect(result.map(item => item.quality)).toEqual([0.95, 0.84, 0.7]);
+});
+
 test("unsupported download formats do not trigger a download", async ({ page }) => {
     await page.goto("/");
 
