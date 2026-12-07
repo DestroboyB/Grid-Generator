@@ -1,7 +1,13 @@
 // Update this value and the changelog when preparing a user-facing app release.
-export const APP_VERSION = "1.2.0";
+export const APP_VERSION = "1.3.0";
 
 export const CHANGELOG = [
+    {
+        version: "1.3.0",
+        changes: [
+            "See the 10 most recent versioned updates in the About dialog."
+        ]
+    },
     {
         version: "1.2.0",
         changes: [
