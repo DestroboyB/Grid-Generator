@@ -17,9 +17,14 @@ test("About dialog opens on a mobile-sized screen and closes with Escape", async
 test("export quality preference is remembered after reload", async ({ page }) => {
     await page.goto("/");
 
+    await page.locator("#downloadButton").click();
+    await page.locator("#exportQualityToggle").click();
     await page.locator("#exportQualitySelect").selectOption("compact");
+
     await page.reload({ waitUntil: "domcontentloaded" });
 
+    await page.locator("#downloadButton").click();
+    await page.locator("#exportQualityToggle").click();
     await expect(page.locator("#exportQualitySelect")).toHaveValue("compact");
 });
 
