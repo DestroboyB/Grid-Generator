@@ -39,6 +39,8 @@ import "./screenshotReconstruction.js";
 
 import "./theme.js";
 
+import "./about.js";
+
 import "./library/library.js";
 
 
