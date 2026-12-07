@@ -62,6 +62,104 @@ test("board download exports the requested image format and filename", async ({ 
     expect(result.every(item => item.quality === 0.95)).toBe(true);
 });
 
+test("high-resolution source images increase export resolution beyond 2x", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const result = await page.evaluate(async () => {
+        const board = document.getElementById("board");
+        board.replaceChildren();
+        board.style.width = "240px";
+        board.style.height = "160px";
+        board.style.display = "block";
+
+        const box = document.createElement("div");
+        box.className = "image";
+        box.style.width = "240px";
+        box.style.height = "160px";
+
+        const source = document.createElement("canvas");
+        source.width = 1200;
+        source.height = 800;
+        const image = document.createElement("img");
+        image.src = source.toDataURL("image/png");
+        await image.decode();
+        box.append(image);
+        board.append(box);
+
+        const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+        let dimensions;
+        HTMLCanvasElement.prototype.toDataURL = function (mimeType) {
+            dimensions = { width: this.width, height: this.height };
+            return `data:${mimeType};base64,dGVzdA==`;
+        };
+
+        try {
+            const { downloadBoard } = await import(
+                `/js/download.js?high-resolution-export-test=${Date.now()}`
+            );
+            await downloadBoard("png");
+        } finally {
+            HTMLCanvasElement.prototype.toDataURL = originalToDataURL;
+        }
+
+        return dimensions;
+    });
+
+    expect(result.width).toBe(1200);
+    expect(result.height).toBe(800);
+});
+
+test("mobile export stays within the 20-megapixel and dimension limits", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+
+    const result = await page.evaluate(async () => {
+        const board = document.getElementById("board");
+        board.replaceChildren();
+        board.style.width = "4000px";
+        board.style.height = "4000px";
+        board.style.display = "block";
+
+        const box = document.createElement("div");
+        box.className = "image";
+        box.style.width = "4000px";
+        box.style.height = "4000px";
+
+        const source = document.createElement("canvas");
+        source.width = 2048;
+        source.height = 2048;
+        const image = document.createElement("img");
+        image.src = source.toDataURL("image/png");
+        await image.decode();
+        box.append(image);
+        board.append(box);
+
+        const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+        let dimensions;
+        HTMLCanvasElement.prototype.toDataURL = function (mimeType) {
+            dimensions = { width: this.width, height: this.height };
+            return `data:${mimeType};base64,dGVzdA==`;
+        };
+
+        try {
+            const { downloadBoard } = await import(
+                `/js/download.js?mobile-export-limit-test=${Date.now()}`
+            );
+            await downloadBoard("png");
+        } finally {
+            HTMLCanvasElement.prototype.toDataURL = originalToDataURL;
+        }
+
+        return dimensions;
+    });
+
+    expect(result.width * result.height).toBeLessThanOrEqual(20_000_000);
+    expect(result.width).toBeLessThanOrEqual(8192);
+    expect(result.height).toBeLessThanOrEqual(8192);
+    expect(result.width).toBeGreaterThan(4000);
+});
+
 test("unsupported download formats do not trigger a download", async ({ page }) => {
     await page.goto("/");
 
