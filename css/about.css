@@ -1,22 +1,53 @@
 /* ========================================
-   Export quality selector
+   Expandable export quality option
 ======================================== */
 
-.download-quality-control {
+.download-quality-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    border: 0;
+    border-radius: 5px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 9px 12px;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.download-quality-toggle:hover {
+    background: var(--color-page-background);
+}
+
+.download-quality-toggle span {
+    color: var(--color-text-subtle);
+    font-size: 18px;
+}
+
+.download-quality-panel {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 9px 12px 7px;
+    padding: 8px 10px 10px;
     min-width: 190px;
+    max-width: 230px;
 }
 
-.download-quality-control label {
+.download-quality-panel[hidden] {
+    display: none !important;
+}
+
+.download-quality-panel label {
     color: var(--color-text);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 }
 
-.download-quality-control select {
+.download-quality-panel select {
     width: 100%;
     padding: 7px 9px;
     border: 1px solid var(--color-border);
@@ -26,8 +57,7 @@
     font: inherit;
 }
 
-.download-quality-control p {
-    max-width: 230px;
+.download-quality-panel p {
     margin: 0;
     color: var(--color-text-subtle);
     font-size: 11px;
