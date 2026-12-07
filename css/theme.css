@@ -515,3 +515,32 @@
     color: #ffffff;
 }
 
+
+
+/* About dialog and export preset controls in dark mode. */
+:root[data-theme="dark"] .about-window,
+:root[data-theme="dark"] .about-header,
+:root[data-theme="dark"] .about-footer {
+    background-color: #1f2937;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .about-details div {
+    border-color: #374151;
+}
+
+:root[data-theme="dark"] .about-description,
+:root[data-theme="dark"] .about-details dt {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .download-quality-control select {
+    background-color: #111827;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .download-menu-divider {
+    background-color: #4b5563;
+}
