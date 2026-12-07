@@ -80,6 +80,28 @@ const downloadMenu =
         "downloadMenu"
     );
 
+const exportQualitySelect = document.getElementById("exportQualitySelect");
+
+try {
+    exportQualitySelect.value =
+        localStorage.getItem("gridGeneratorExportQuality") || "high";
+} catch {
+    exportQualitySelect.value = "high";
+}
+
+exportQualitySelect.addEventListener("change", () => {
+    try {
+        localStorage.setItem(
+            "gridGeneratorExportQuality",
+            exportQualitySelect.value
+        );
+    } catch (error) {
+        console.warn("Could not save export quality preference:", error);
+    }
+});
+
+
+
 const spacingInput =
     document.getElementById(
         "spacing"
