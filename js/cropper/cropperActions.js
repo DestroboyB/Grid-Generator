@@ -128,8 +128,20 @@ if (
 
     try {
 
+        /*
+         * CropperJS otherwise sizes this canvas from the editor's on-screen
+         * crop box. On a phone that can reduce a multi-megapixel source to
+         * only a few hundred pixels before it ever reaches the board/export.
+         * getData() reports the crop in the source image's natural pixels,
+         * so use those dimensions for the saved crop.
+         */
+        const outputWidth = Math.max(1, Math.round(cropData.width));
+        const outputHeight = Math.max(1, Math.round(cropData.height));
+
         canvas =
             appState.cropper.getCroppedCanvas({
+                width: outputWidth,
+                height: outputHeight,
                 imageSmoothingEnabled: true,
                 imageSmoothingQuality: "high"
             });
